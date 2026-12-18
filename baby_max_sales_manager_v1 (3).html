@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b63"><title>Baby Max | Sales Manager</title>
+<style>
+:root{--navy:#123b63;--blue:#1769aa;--bg:#f3f6fa;--card:#fff;--ink:#172536;--muted:#6c7b8b;--line:#e4eaf0;--green:#16834a;--red:#c33d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#123b63,#1c6598);color:#fff;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:20px;font-weight:800}.sub{opacity:.8;font-size:12px;margin-top:4px}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#eaf1f7;color:var(--navy)}button.danger{background:#fff0f0;color:var(--red)}button.small{padding:7px 10px;font-size:12px}
+.wrap{max-width:980px;margin:auto;padding:14px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 2px 8px #193c5b0a}
+.stat .num{font-size:23px;font-weight:800;color:var(--navy);margin-top:5px}.muted{color:var(--muted);font-size:12px}
+nav{display:flex;overflow:auto;gap:7px;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:3}
+nav button{white-space:nowrap;background:#e5edf5;color:var(--navy);font-size:13px;padding:10px 13px}nav button.active{background:var(--navy);color:white}
+h2{font-size:18px;margin:5px 0 12px}.section{display:none}.section.active{display:block}.panel{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:12px;color:var(--muted);font-weight:700}
+input,select,textarea{width:100%;border:1px solid #d8e1e9;border-radius:10px;padding:11px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:72px;resize:vertical}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.item{border-top:1px solid var(--line);padding:11px 0}.item:first-child{border-top:0}
+.item strong{display:block;margin-bottom:3px}.tag{display:inline-block;background:#edf4fa;color:#24577f;border-radius:20px;padding:3px 8px;font-size:11px;margin:3px 3px 0 0}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}.notice{background:#fff8e8;border:1px solid #f2dfb2;padding:11px;border-radius:11px;font-size:12px;color:#73551c;margin-bottom:12px}
+.progress{height:9px;background:#e8edf2;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:#16834a;width:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.grid.two{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">BABY MAX · SALES MANAGER</div><div class="sub" id="subtitle">إدارة المبيعات والمتابعة الميدانية</div></div><button class="secondary small" onclick="toggleLang()" id="langBtn">Français</button></div></header>
+<div class="wrap">
+<div class="stats">
+ <div class="stat"><div class="muted" data-ar="المحلات المسجلة" data-fr="Points de vente">المحلات المسجلة</div><div class="num" id="sShops">0</div></div>
+ <div class="stat"><div class="muted" data-ar="زيارات اليوم" data-fr="Visites du jour">زيارات اليوم</div><div class="num" id="sVisits">0</div></div>
+ <div class="stat"><div class="muted" data-ar="طلبيات اليوم" data-fr="Commandes du jour">طلبيات اليوم</div><div class="num" id="sOrders">0</div></div>
+ <div class="stat"><div class="muted" data-ar="قيمة طلبيات اليوم (دج)" data-fr="Valeur commandes du jour (DA)">قيمة طلبيات اليوم (دج)</div><div class="num" id="sSales">0</div></div>
+</div>
+<nav id="tabs">
+<button class="active" data-tab="home">الرئيسية</button><button data-tab="shops">المحلات</button><button data-tab="visits">الزيارات</button><button data-tab="orders">الطلبيات</button><button data-tab="stock">المخزون</button><button data-tab="reports">التقارير</button><button data-tab="settings">النسخ الاحتياطي</button>
+</nav>
+<section class="section active" id="home">
+ <div class="panel"><h2 data-ar="ملخص النشاط" data-fr="Résumé de l'activité">ملخص النشاط</h2><div class="muted" id="todayLabel"></div><div class="progress"><span id="targetBar"></span></div><div class="muted" id="targetText" style="margin-top:7px">حدد هدفك اليومي من الإعدادات.</div></div>
+ <div class="panel"><h2 data-ar="آخر العمليات" data-fr="Dernières opérations">آخر العمليات</h2><div id="recent" class="empty">لا توجد عمليات بعد.</div></div>
+ <div class="notice">هذه نسخة أولية تعمل محلياً على هذا الجهاز والمتصفح. البيانات لا تُرسل إلى خادم ولا تتم مزامنتها مع أجهزة أخرى. صدّر نسخة احتياطية بانتظام.</div>
+</section>
+<section class="section" id="shops">
+ <div class="panel"><h2 data-ar="إضافة محل / نقطة بيع" data-fr="Ajouter un point de vente">إضافة محل / نقطة بيع</h2>
+ <form id="shopForm"><div class="grid two">
+ <div class="field"><label data-ar="اسم المحل" data-fr="Nom du magasin">اسم المحل</label><input id="shopName" required></div>
+ <div class="field"><label data-ar="اسم التاجر" data-fr="Nom du commerçant">اسم التاجر</label><input id="shopOwner"></div>
+ <div class="field"><label data-ar="رقم الهاتف" data-fr="Téléphone">رقم الهاتف</label><input id="shopPhone" type="tel"></div>
+ <div class="field"><label data-ar="المنطقة / البلدية" data-fr="Zone / Commune">المنطقة / البلدية</label><input id="shopArea"></div>
+ </div><div class="field"><label data-ar="العنوان أو ملاحظة" data-fr="Adresse ou note">العنوان أو ملاحظة</label><input id="shopAddress"></div>
+ <input type="hidden" id="shopLat"><input type="hidden" id="shopLng">
+ <div class="row"><button type="button" class="secondary" onclick="getGPS('shop')">تحديد الموقع GPS</button><span class="muted" id="shopGps">لم يتم تحديد الموقع</span></div>
+ <div class="actions"><button type="submit">حفظ المحل</button></div></form></div>
+ <div class="panel"><h2 data-ar="قائمة المحلات" data-fr="Liste des points de vente">قائمة المحلات</h2><input id="shopSearch" placeholder="ابحث باسم المحل أو المنطقة..." oninput="renderShops()"><div id="shopList"></div></div>
+</section>
+<section class="section" id="visits">
+ <div class="panel"><h2 data-ar="تسجيل زيارة تاجر" data-fr="Enregistrer une visite">تسجيل زيارة تاجر</h2><form id="visitForm">
+ <div class="field"><label>المحل</label><select id="visitShop" required></select></div>
+ <div class="grid two"><div class="field"><label>نتيجة الزيارة</label><select id="visitResult"><option>تمت عملية بيع</option><option>لا توجد طلبية</option><option>المحل مغلق</option><option>تأجيل الطلبية</option><option>متابعة / تحصيل</option></select></div><div class="field"><label>قيمة البيع (دج)</label><input id="visitAmount" type="number" min="0" value="0"></div></div>
+ <div class="field"><label>ملاحظات</label><textarea id="visitNote"></textarea></div><div class="actions"><button type="submit">حفظ الزيارة</button></div></form></div>
+ <div class="panel"><h2>سجل الزيارات</h2><div id="visitList"></div></div>
+</section>
+<section class="section" id="orders">
+ <div class="panel"><h2>تسجيل طلبية</h2><form id="orderForm">
+ <div class="grid two"><div class="field"><label>العميل / الموزع</label><input id="orderClient" required></div><div class="field"><label>المنتج</label><input id="orderProduct" required placeholder="Lingettes..."></div><div class="field"><label>الكمية</label><input id="orderQty" type="number" min="1" required></div><div class="field"><label>سعر الوحدة (دج)</label><input id="orderPrice" type="number" min="0" required></div><div class="field"><label>حالة الطلبية</label><select id="orderStatus"><option>جديدة</option><option>قيد التأكيد</option><option>تم التسليم</option><option>ملغاة</option></select></div></div>
+ <div class="field"><label>ملاحظات</label><textarea id="orderNote"></textarea></div><button type="submit">حفظ الطلبية</button></form></div>
+ <div class="panel"><h2>سجل الطلبيات</h2><div id="orderList"></div></div>
+</section>
+<section class="section" id="stock">
+ <div class="panel"><h2>تحديث المخزون</h2><form id="stockForm"><div class="grid two"><div class="field"><label>الموزع / المخزن</label><input id="stockDepot" required></div><div class="field"><label>اسم المنتج</label><input id="stockProduct" required></div><div class="field"><label>الكمية المتوفرة</label><input id="stockQty" type="number" min="0" required></div><div class="field"><label>الوحدة</label><select id="stockUnit"><option>كرتون</option><option>قطعة</option><option>علبة</option></select></div></div><button type="submit">حفظ المخزون</button></form></div>
+ <div class="panel"><h2>حالة المخزون</h2><div id="stockList"></div></div>
+</section>
+<section class="section" id="reports">
+ <div class="panel"><h2>التقرير اليومي / الأسبوعي</h2><div class="row"><button onclick="report('day')">تقرير اليوم</button><button class="secondary" onclick="report('week')">آخر 7 أيام</button></div><div id="reportOut" style="margin-top:14px"></div><div class="actions"><button class="secondary" onclick="downloadCSV()">تصدير الطلبيات CSV</button><button class="secondary" onclick="window.print()">طباعة التقرير</button></div></div>
+</section>
+<section class="section" id="settings">
+ <div class="panel"><h2>إعدادات العمل</h2><div class="field"><label>الهدف اليومي للمبيعات (دج)</label><input id="dailyTarget" type="number" min="0" value="0"></div><button onclick="saveTarget()">حفظ الهدف</button></div>
+ <div class="panel"><h2>النسخ الاحتياطي والاسترجاع</h2><p class="muted">احفظ ملفاً يحتوي على المحلات والزيارات والطلبيات والمخزون. احتفظ به في مكان آمن.</p><div class="actions"><button onclick="backup()">تصدير نسخة احتياطية</button><label class="secondary" style="padding:11px;border-radius:11px;font-weight:700;cursor:pointer">استرجاع نسخة<input type="file" accept="application/json" onchange="restore(event)" hidden></label></div><div class="actions"><button class="danger" onclick="clearAll()">حذف جميع البيانات</button></div></div>
+</section>
+<footer>Baby Max · Sales Manager · النسخة الأولية 1.0</footer>
+</div>
+<script>
+const keys=['shops','visits','orders','stocks'];let db={shops:[],visits:[],orders:[],stocks:[]};let lang='ar';
+function load(){keys.forEach(k=>{try{db[k]=JSON.parse(localStorage.getItem('bm_'+k)||'[]')}catch{db[k]=[]}});document.getElementById('dailyTarget').value=localStorage.getItem('bm_target')||0;renderAll()}
+function save(k){localStorage.setItem('bm_'+k,JSON.stringify(db[k]));renderAll()}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmt(n){return Number(n||0).toLocaleString('fr-DZ')}
+function switchTab(t){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===t));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===t))}
+document.getElementById('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)switchTab(b.dataset.tab)});
+function renderAll(){renderHome();renderShops();renderVisits();renderOrders();renderStocks();fillShopSelect()}
+function renderHome(){let v=db.visits.filter(x=>x.date===today()),o=db.orders.filter(x=>x.date===today()&&x.status!=='ملغاة');let total=o.reduce((a,x)=>a+x.qty*x.price,0);sShops.textContent=db.shops.length;sVisits.textContent=v.length;sOrders.textContent=o.length;sSales.textContent=fmt(total);todayLabel.textContent=new Date().toLocaleDateString(lang==='ar'?'ar-DZ':'fr-FR',{dateStyle:'full'});let target=Number(localStorage.getItem('bm_target')||0);targetBar.style.width=(target?Math.min(100,total/target*100):0)+'%';targetText.textContent=target?`تحقيق الهدف: ${Math.round(total/target*100)}% · ${fmt(total)} / ${fmt(target)} دج`:'حدد هدفك اليومي من الإعدادات.';let recent=[...db.visits.map(x=>({...x,type:'زيارة'})),...db.orders.map(x=>({...x,type:'طلبية'}))].sort((a,b)=>b.created-a.created).slice(0,5);document.getElementById('recent').innerHTML=recent.length?recent.map(x=>`<div class="item"><strong>${esc(x.type)} · ${esc(x.shop||x.client)}</strong><span class="muted">${esc(x.date)} · ${esc(x.result||x.product||'')}</span></div>`).join(''):'لا توجد عمليات بعد.'}
+function renderShops(){let q=(shopSearch.value||'').toLowerCase();let arr=db.shops.filter(x=>(x.name+' '+x.area+' '+x.owner).toLowerCase().includes(q));shopList.innerHTML=arr.length?arr.map(x=>`<div class="item"><strong>${esc(x.name)}</strong><span class="muted">${esc(x.owner)} · ${esc(x.area)} · ${esc(x.phone)}</span><div>${x.lat?`<span class="tag">GPS: ${x.lat.toFixed(5)}, ${x.lng.toFixed(5)}</span>`:'<span class="tag">بدون GPS</span>'}</div><div class="actions"><button class="small secondary" onclick="visitThis('${x.id}')">تسجيل زيارة</button><button class="small danger" onclick="del('shops','${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لا توجد محلات مسجلة.</div>'}
+function fillShopSelect(){visitShop.innerHTML='<option value="">اختر المحل</option>'+db.shops.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}
+function renderVisits(){visitList.innerHTML=db.visits.length?[...db.visits].reverse().map(x=>`<div class="item"><strong>${esc(x.shop)} · ${esc(x.result)}</strong><span class="muted">${x.date} · ${fmt(x.amount)} دج</span>${x.note?`<div class="muted">${esc(x.note)}</div>`:''}</div>`).join(''):'<div class="empty">لا توجد زيارات مسجلة.</div>'}
+function renderOrders(){orderList.innerHTML=db.orders.length?[...db.orders].reverse().map(x=>`<div class="item"><strong>${esc(x.client)} · ${esc(x.product)}</strong><span class="muted">${fmt(x.qty)} × ${fmt(x.price)} = ${fmt(x.qty*x.price)} دج · ${esc(x.status)} · ${x.date}</span>${x.note?`<div class="muted">${esc(x.note)}</div>`:''}</div>`).join(''):'<div class="empty">لا توجد طلبيات.</div>'}
+function renderStocks(){stockList.innerHTML=db.stocks.length?[...db.stocks].reverse().map(x=>`<div class="item"><strong>${esc(x.product)} · ${esc(x.depot)}</strong><span class="muted">${fmt(x.qty)} ${esc(x.unit)} · ${x.date}</span></div>`).join(''):'<div class="empty">لا توجد بيانات مخزون.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function getGPS(kind){if(!navigator.geolocation){alert('المتصفح لا يدعم تحديد الموقع');return}navigator.geolocation.getCurrentPosition(p=>{if(kind==='shop'){shopLat.value=p.coords.latitude;shopLng.value=p.coords.longitude;shopGps.textContent=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)}},e=>alert('تعذر تحديد الموقع. فعّل GPS واسمح للمتصفح بالوصول إليه.'),{enableHighAccuracy:true,timeout:15000})}
+shopForm.onsubmit=e=>{e.preventDefault();db.shops.push({id:id(),name:shopName.value.trim(),owner:shopOwner.value,phone:shopPhone.value,area:shopArea.value,address:shopAddress.value,lat:shopLat.value?Number(shopLat.value):null,lng:shopLng.value?Number(shopLng.value):null,date:today()});shopForm.reset();shopGps.textContent='لم يتم تحديد الموقع';save('shops')};
+visitForm.onsubmit=e=>{e.preventDefault();let s=db.shops.find(x=>x.id===visitShop.value);if(!s)return alert('اختر محلاً');db.visits.push({id:id(),shop:s.name,shopId:s.id,result:visitResult.value,amount:Number(visitAmount.value||0),note:visitNote.value,date:today(),created:Date.now()});visitForm.reset();save('visits')};
+orderForm.onsubmit=e=>{e.preventDefault();db.orders.push({id:id(),client:orderClient.value,product:orderProduct.value,qty:Number(orderQty.value),price:Number(orderPrice.value),status:orderStatus.value,note:orderNote.value,date:today(),created:Date.now()});orderForm.reset();save('orders')};
+stockForm.onsubmit=e=>{e.preventDefault();db.stocks.push({id:id(),depot:stockDepot.value,product:stockProduct.value,qty:Number(stockQty.value),unit:stockUnit.value,date:today()});stockForm.reset();save('stocks')};
+function visitThis(sid){visitShop.value=sid;switchTab('visits')}
+function del(k,i){if(confirm('هل تريد حذف هذا السجل؟')){db[k]=db[k].filter(x=>x.id!==i);save(k)}}
+function saveTarget(){localStorage.setItem('bm_target',dailyTarget.value);renderHome();alert('تم حفظ الهدف')}
+function report(period){let start=new Date();if(period==='week')start.setDate(start.getDate()-6);let from=start.toISOString().slice(0,10),vis=db.visits.filter(x=>x.date>=from&&x.date<=today()),ord=db.orders.filter(x=>x.date>=from&&x.date<=today()&&x.status!=='ملغاة'),sum=ord.reduce((a,x)=>a+x.qty*x.price,0);reportOut.innerHTML=`<div class="stats"><div class="stat"><div class="muted">الزيارات</div><div class="num">${vis.length}</div></div><div class="stat"><div class="muted">الطلبيات</div><div class="num">${ord.length}</div></div><div class="stat"><div class="muted">قيمة الطلبيات</div><div class="num">${fmt(sum)} دج</div></div><div class="stat"><div class="muted">المحلات الكلية</div><div class="num">${db.shops.length}</div></div></div><p class="muted">الفترة: ${from} إلى ${today()}</p><h3>تفاصيل الزيارات</h3>${vis.map(x=>`<div class="item">${esc(x.shop)} — ${esc(x.result)} — ${x.date}</div>`).join('')||'لا توجد زيارات'}<h3>تفاصيل الطلبيات</h3>${ord.map(x=>`<div class="item">${esc(x.client)} — ${esc(x.product)} — ${fmt(x.qty*x.price)} دج — ${x.date}</div>`).join('')||'لا توجد طلبيات'}`}
+function backup(){let blob=new Blob([JSON.stringify({...db,target:localStorage.getItem('bm_target')},null,2)],{type:'application/json'});downloadBlob(blob,'baby-max-backup-'+today()+'.json')}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);keys.forEach(k=>{if(Array.isArray(d[k]))db[k]=d[k];save(k)});if(d.target)localStorage.setItem('bm_target',d.target);renderAll();alert('تم استرجاع النسخة')}catch{alert('ملف النسخة غير صالح')}};r.readAsText(f)}
+function downloadCSV(){let rows=[['Date','Client','Product','Quantity','Unit price DA','Total DA','Status'],...db.orders.map(x=>[x.date,x.client,x.product,x.qty,x.price,x.qty*x.price,x.status])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'baby-max-orders-'+today()+'.csv')}
+function downloadBlob(b,n){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();URL.revokeObjectURL(a.href)}
+function clearAll(){if(confirm('سيتم حذف جميع المحلات والزيارات والطلبيات والمخزون. هل أنت متأكد؟')){keys.forEach(k=>{db[k]=[];localStorage.removeItem('bm_'+k)});renderAll()}}
+function toggleLang(){lang=lang==='ar'?'fr':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';langBtn.textContent=lang==='ar'?'Français':'العربية';subtitle.textContent=lang==='ar'?'إدارة المبيعات والمتابعة الميدانية':'Gestion des ventes et suivi terrain';document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=el.dataset[lang]);}
+load();
+</script></body></html>
